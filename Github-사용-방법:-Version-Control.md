@@ -1,7 +1,9 @@
 ## 버전관리
 
 <br>
-> [시작하기 전에](https://github.com/KennethanCeyer/tutorial-git) 깃을 처음 하거나 익숙하지 않은 분들은 링크를 눌러 참고하시기 바랍니다.
+시작하기 전에, 깃을 처음 하거나 익숙하지 않은 분들은 링크를 눌러 참고하시기 바랍니다.
+
+https://github.com/KennethanCeyer/tutorial-git
 
 ***
 
