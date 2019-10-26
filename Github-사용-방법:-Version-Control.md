@@ -1,21 +1,57 @@
-# How Does Version Control Work?
-## What is a Repository?
-You can think of a repository (aka a repo) as a “master folder”, everything associated with a specific project should be kept in a repo for that project. Repos can have folders within them, or just be separate files.
+## 버전관리
+### 버전관리가 무엇인가?
+Git이란 소스코드를 효과적으로 관리하기 위해 개발된 '분산형 버전 관리 시스템'입니다. 원래는 Linux 소스코드를 관리할 목적으로 개발 되었습니다.
 
-You will have a local copy (on your computer) and an online copy (on GitHub) of all the files in the repository.
+Git에서는 소스 코드가 변경된 이력을 쉽게 확인할 수 있고, 특정 시점에 저장된 버전과 비교하거나 특정 시점으로 되돌아갈 수도 있습니다.
 
-## Workflow
+또 내가 올리려는 파일이 누군가 편집한 내용과 충돌한다면, 서버에 업로드 할 때 경고 메시지가 발생됩니다. 누군가가 애써 편집한 내용을 덮어써버리는 실수는 이제 없겠죠!
 
-The GitHub workflow can be summarised by the “commit-pull-push” mantra.
+### Repository(저장소)란?
+저장소(Git repository)란 말그대로 파일이나 폴더를 저장해 두는 곳입니다. 그런데 Git 저장소가 제공하는 좋은 점 중 하나는 파일이 변경 이력 별로 구분되어 저장된다는 점입니다. 비슷한 파일이라도 실제 내용 일부 문구가 서로 다르면 다른 파일로 인식하기 때문에 파일을 변경 사항 별로 구분해 저장할 수 있습니다.
 
-**Commit**
+<br>
 
-Once you’ve saved your files, you need to commit them - this means the changes you have made to files in your repo will be saved as a version of the repo, and your changes are now ready to go up on GitHub (the online copy of the repository).
+컴퓨터에 오프라인에도 사용 가능한 **로컬 저장소**가 있을것이고, 깃헙에 온라인 **원격 저장소**가 있을 것입니다. 
 
-**Pull**
+### 원격 저장소(Remote Repository)와 로컬 저장소 (Local Repository)
 
-Now, before you send your changes to Github, you need to pull, i.e. make sure you are completely up to date with the latest version of the online version of the files - other people could have been working on them even if you haven’t.
+Git은 원격 저장소와 로컬 저장소 두 종류의 저장소를 제공합니다.
+
+- 원격 저장소(Remote Repository): 파일이 원격 저장소 전용 서버에서 관리되며 여러 사람이 함께 공유하기 위한 저장소입니다.
+- 로컬 저장소(Local Repository): 내 PC에 파일이 저장되는 개인 전용 저장소입니다.
+
+평소에는 내 PC의 로컬 저장소에서 작업하다가 작업한 내용을 공개하고 싶을 때에 원격 저장소에 업로드 합니다. 물론 원격 저장소에서 다른 사람이 작업한 파일을 로컬 저장소로 가져올 수도 있습니다.
+
+### 변경 사항을 기록하기 위한 커밋 (Commit)
+
+파일 및 폴더의 추가/변경 사항을 저장소에 기록하려면 '커밋'을 해야 합니다.
+
+커밋을 하면 이전 커밋 상태부터 현재 상태까지의 변경 이력이 기록된 커밋(혹은 리비전)이 만들어집니다.
+
+```
+$ git commit .
+```
+
+> TIP: 버그 수정, 기능 추가 등 특별한 의미가 있는 업데이트를 작업 별로 구분해서 각각 커밋하면, 나중에 이력을 보고 특정 변경 내용을 찾기 쉽습니다.
+
+# Workflow
+
+원격 저장소를 사용하여 로컬 저장소의 변경 기록을 공유하는 방법을 알아보겠습니다.
 
 **Push**
 
-Once you are up to date, you can push your changes - at this point in time your local copy and the online copy of the files will be the same.
+내 PC의 로컬 저장소에서 변경된 이력을 원격 저장소에 공유하려면, 로컬 저장소의 변경 이력을 원격 저장소에 업로드해야 합니다.
+
+웹 상의 원격 저장소로 변경된 파일을 업로드하는 것을 Git에서는 푸시(Push)라고 합니다. push 를 실행하면, 원격 저장소에 내 변경 이력이 업로드되어, 원격 저장소와 로컬 저장소가 동일한 상태가 됩니다.
+
+**Pull**
+
+원격 저장소를 공유해 여러 사람이 함께 작업을 하면, 모두가 같은 원격 저장소에 푸시(Push)합니다. 그럼 다른 사람이 원격 저장소에 올려놓은(Push) 변경 내용을 내 로컬 저장소에도 적용(Pull)할 필요가 있습니다.
+
+즉, 원격 저장소에서 로컬 저장소로 업데이트하려면 풀(Pull)을 실행합니다.
+
+pull 을 실행하면, 원격 저장소에서 최신 변경 이력을 다운로드하여 내 로컬 저장소에 그 내용을 적용합니다.
+
+```
+$ git pull origin master
+```
